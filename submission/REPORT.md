@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Khóa ở CP2, trước khi có ứng viên và trước mọi lượt val. `min_net_gain` = 4 (b − c ≥ 4, tức +10 pp trên 40 cặp): nhỏ hơn thì dễ là nhiễu khi chỉ có 40 mẫu. `max_broken` = 2: cho phép tối đa 2 bài bị làm hỏng để tăng ròng không che lỗi hồi quy diện rộng. `max_protected_broken` = 0 và `max_critical` = 0 (cố định): không được làm hỏng bài quan trọng hay gây lỗi chạy. `max_token_increase_pct` = 20: thay đổi là nối thêm vài câu vào prompt nên chi phí tăng phải nhỏ; trên 20 % là dấu hiệu "cải thiện" bằng cách nhồi context. `require_significance` = false, `alpha` = 0,10: với n = 40, McNemar exact thiếu lực thống kê nên chỉ báo p và CI, không dùng p làm điều kiện chặn. `smoke_required` = 3 (cố định). |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
