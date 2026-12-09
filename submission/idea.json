@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 có quy tắc riêng cho paginate, timestamp, money, name và settings nhưng không có quy tắc cho chunk, dedupe và moving average. Ở dev, cả 9 bài thuộc ba họ này qua test visible nhưng trượt evaluator ở ca biên (edge_empty, edge_order, edge_window): agent chỉ sửa ca được báo và bỏ qua ràng buộc biên ghi rõ trong issue. Nối thêm một câu ngắn cho mỗi họ, lấy từ yêu cầu trong issue dev, sẽ giúp agent giữ các ràng buộc đó.",
+  "lesson": "Chunk: keep the final partial batch; reject empty input or size <= 0. Dedupe: keep first occurrences in encounter order; accept list items. Moving average: reject window <= 0 or longer than the input, even when empty.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 13
 }

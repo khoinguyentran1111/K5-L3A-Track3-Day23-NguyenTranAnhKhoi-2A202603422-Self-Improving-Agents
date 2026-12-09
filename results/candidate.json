@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nChunk: keep the final partial batch; reject empty input or size <= 0. Dedupe: keep first occurrences in encounter order; accept list items. Moving average: reject window <= 0 or longer than the input, even when empty.\n",
+  "edited_by_human": false,
+  "hypothesis": "Prompt v0 có quy tắc riêng cho paginate, timestamp, money, name và settings nhưng không có quy tắc cho chunk, dedupe và moving average. Ở dev, cả 9 bài thuộc ba họ này qua test visible nhưng trượt evaluator ở ca biên (edge_empty, edge_order, edge_window): agent chỉ sửa ca được báo và bỏ qua ràng buộc biên ghi rõ trong issue. Nối thêm một câu ngắn cho mỗi họ, lấy từ yêu cầu trong issue dev, sẽ giúp agent giữ các ràng buộc đó.",
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 13,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}
